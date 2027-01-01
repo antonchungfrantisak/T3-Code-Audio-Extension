@@ -1,0 +1,32 @@
+# Local configuration and secrets
+.env
+*.local.json
+mac/config.json
+token
+token.txt
+
+# Recordings, transcripts, and worker state
+queue/
+recordings/
+models/
+.cache/
+*.wav
+*.f32
+*.m4a
+*.mp3
+*.ogg
+*.opus
+*.flac
+*.jsonl
+*.sqlite
+*.sqlite-*
+worker.lock
+
+# Python and Node artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db

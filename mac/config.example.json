@@ -1,0 +1,7 @@
+{
+  "baseUrl": "https://recorder.example.test:8447",
+  "allowedHost": "recorder.example.test",
+  "token": "replace-with-random-bearer-token",
+  "environmentId": "00000000-0000-0000-0000-000000000000",
+  "environmentName": "your-server"
+}

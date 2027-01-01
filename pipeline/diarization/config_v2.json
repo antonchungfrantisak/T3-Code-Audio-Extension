@@ -1,0 +1,18 @@
+{
+  "name": "v2_campplus_avg_agc0.30_ahc0.55_m0.58_fineref",
+  "emb": "campplus",
+  "vad_source": "avg_agc",
+  "vad_thr": 0.30,
+  "audio_mode": "raw",
+  "win_sec": 1.5,
+  "step_sec": 0.75,
+  "method": "ahc",
+  "thr": 0.55,
+  "fold_min_sec": 3.0,
+  "fold_min_share": 0.04,
+  "merge_cos": 0.58,
+  "switch_pen": 0.06,
+  "weighted_vote": true,
+  "refine_boundaries": true,
+  "max_k": 10
+}

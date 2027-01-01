@@ -1,0 +1,136 @@
+/* Long recordings: two footer icons, a capsule while recording, a T3 menu for the library.
+   Sizes and colours follow T3's own icon-sm buttons, dictation capsule and dropdown menus. */
+t3-conversation{
+  display:inline-flex;flex:none;align-items:center;gap:2px;box-sizing:border-box;height:32px;
+  font-size:12px;color:var(--foreground);-webkit-app-region:no-drag
+}
+:is(t3-conversation,.t3-recordings) [hidden],.t3-recorder-notice[hidden]{display:none!important}
+
+:is(t3-conversation,.t3-recordings) button{
+  position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:4px;
+  box-sizing:border-box;min-width:28px;height:28px;padding:0 6px;border:0;border-radius:var(--control-radius);
+  font:inherit;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;
+  color:var(--contrast-muted-foreground);background:transparent;cursor:pointer
+}
+:is(t3-conversation,.t3-recordings) button:enabled:hover,
+t3-conversation:has(>.t3-recordings:popover-open)>button[data-icon=recordings]{background:var(--accent);color:var(--foreground)}
+:is(t3-conversation,.t3-recordings) button:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+:is(t3-conversation,.t3-recordings) button:disabled{opacity:.5;cursor:default}
+
+/* Icons: Lucide outlines, as in the rest of T3. */
+:is(t3-conversation,.t3-recordings) button[data-icon]::before{
+  content:"";flex:none;width:16px;height:16px;background:currentColor;mask:var(--icon) center/contain no-repeat
+}
+[data-icon=recordings]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3'/%3E%3C/svg%3E")}
+[data-icon=pause]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='5' width='4' height='14' rx='1'/%3E%3Crect x='14' y='5' width='4' height='14' rx='1'/%3E%3C/svg%3E")}
+:is([data-icon=play],[data-icon=resume]){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z'/%3E%3C/svg%3E")}
+[data-icon=stop]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14' rx='3'/%3E%3C/svg%3E")}
+[data-icon=cancel]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")}
+[data-icon=trash]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6'/%3E%3C/svg%3E")}
+[data-icon=download]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5'/%3E%3C/svg%3E")}
+[data-icon=retry]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5'/%3E%3C/svg%3E")}
+[data-icon=spinner]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M21 12a9 9 0 1 1-6.22-8.56'/%3E%3C/svg%3E")}
+:is(t3-conversation,.t3-recordings-row)>button[data-icon=spinner]::before{animation:t3-recorder-spin 1s linear infinite}
+@keyframes t3-recorder-spin{to{rotate:1turn}}
+/* Record keeps its red dot, so it cannot be mistaken for dictation. */
+t3-conversation[data-phase]>button[data-icon=record]::before{
+  box-sizing:border-box;border:1.5px solid currentColor;border-radius:50%;mask:none;
+  background:radial-gradient(circle,var(--destructive) 0 3.6px,transparent 4.1px)
+}
+:is(t3-conversation,.t3-recordings) button[data-icon=trash]:not(:empty){color:var(--destructive-foreground)}
+:is(t3-conversation,.t3-recordings) button[data-icon=trash]:not(:empty)::before{display:none}
+
+/* The capsule */
+t3-conversation:not([data-phase=idle]){
+  --tone:var(--destructive);
+  padding:0 2px 0 12px;border-radius:999px;
+  background:color-mix(in srgb,var(--foreground) 5%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--foreground) 12%,transparent)
+}
+t3-conversation[data-phase=paused]{--tone:var(--warning)}
+t3-conversation:not([data-phase=idle])>button{border-radius:999px}
+t3-conversation>button[data-icon=stop]{color:var(--destructive)}
+t3-conversation>button[data-icon=stop]:enabled:hover{color:var(--destructive);background:color-mix(in srgb,var(--destructive) 16%,transparent)}
+.t3-recorder-time{display:inline-flex;align-items:center;gap:7px;margin-right:4px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t3-recorder-time::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tone)}
+t3-conversation[data-phase=recording] .t3-recorder-time::before{animation:t3-recorder-breathe 2s ease-in-out infinite}
+@keyframes t3-recorder-breathe{50%{opacity:.35}}
+.t3-recorder-meter{display:inline-flex;align-items:center;gap:2px;height:18px;margin:0 4px;mask:linear-gradient(90deg,transparent,#000 20%)}
+.t3-recorder-meter i{width:2px;border-radius:2px;background:currentColor;opacity:.7;transition:height .1s ease-out}
+.t3-recorder-target{max-width:16ch;margin:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted-foreground)}
+
+/* Library state in words beside its icon; a dot where the message box is narrow. */
+t3-conversation>button[data-state=attention]{color:var(--warning-foreground);--dot:var(--warning)}
+t3-conversation>button[data-state=done]{color:var(--success-foreground);--dot:var(--success)}
+t3-conversation>button[data-state=working]{--dot:var(--info-foreground)}
+t3-conversation>button>span:empty,t3-conversation[data-compact]>button>span{display:none}
+t3-conversation>button[data-problem]{--dot:var(--warning)!important}
+t3-conversation[data-compact]>button[data-state]:not([data-state=""])::after,t3-conversation>button[data-problem]::after{
+  content:"";position:absolute;top:4px;left:20px;width:6px;height:6px;border-radius:50%;
+  background:var(--dot);box-shadow:0 0 0 2px var(--card)
+}
+t3-conversation[data-compact] .t3-recorder-meter{display:none}
+t3-conversation[data-compact] .t3-recorder-target{max-width:9ch}
+
+/* The library */
+.t3-recordings:popover-open{
+  position:fixed;inset:auto;position-area:top span-left;position-try-fallbacks:top,flip-block;
+  margin:0 0 8px;display:flex;flex-direction:column
+}
+.t3-recordings{
+  box-sizing:border-box;width:min(360px,calc(100vw - 2rem));max-height:min(420px,60vh);padding:4px;
+  border-radius:var(--radius);color:var(--foreground);font-size:13px;line-height:1.35;text-align:start;
+  box-shadow:0 18px 44px -18px rgb(0 0 0/80%)
+}
+.t3-recordings-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 8px}
+.t3-recordings-heading strong{font-weight:500}
+.t3-recordings-heading span{font-size:12px;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.t3-recordings-list{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.t3-recordings-row{
+  --tone:var(--muted-foreground);
+  display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:8px;align-items:center;
+  padding:6px 4px;border-radius:calc(var(--radius) - 4px)
+}
+.t3-recordings-row:is(:hover,:focus-within){background:var(--accent)}
+.t3-recordings-row>button{grid-row:1/3}
+.t3-recordings-name{grid-area:1/2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t3-recordings button.t3-recordings-name{
+  display:block;justify-self:start;max-width:100%;height:auto;min-width:0;padding:0;border-radius:3px;
+  color:inherit;font-weight:inherit;line-height:inherit;text-align:start
+}
+.t3-recordings button.t3-recordings-name:hover{background:none;text-decoration:underline;text-underline-offset:3px}
+.t3-recordings-detail{grid-area:2/2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.t3-recordings-state{color:var(--tone)}
+.t3-recordings-state::before{content:" · ";color:var(--muted-foreground)}
+.t3-recordings-row:is([data-state=failed],[data-state=silent]){--tone:var(--warning-foreground)}
+.t3-recordings-row:is([data-state=transcribing],[data-state=queued],[data-state=pending]){--tone:var(--info-foreground)}
+.t3-recordings-actions{grid-area:1/3/3/4;display:flex}
+/* Actions appear on the row he points at; a needed Retry and an open question stay visible. */
+.t3-recordings-row:not(:hover,:focus-within) .t3-recordings-actions button:not([data-icon=retry]):empty{display:none}
+.t3-recordings-row input{
+  grid-column:2/4;appearance:none;width:100%;height:12px;margin:4px 0 0;background:none;cursor:pointer
+}
+.t3-recordings-row input::-webkit-slider-runnable-track{
+  height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--foreground) var(--played,0%),color-mix(in srgb,var(--foreground) 20%,transparent) var(--played,0%))
+}
+.t3-recordings-row input::-webkit-slider-thumb{appearance:none;width:9px;height:9px;margin-top:-3px;border-radius:50%;background:var(--foreground)}
+.t3-recordings .t3-recordings-older{width:100%}
+
+/* A problem he has to know about now, in the row of icons; a click dismisses it. */
+.t3-recorder-notice{
+  max-width:32ch;margin:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--warning-foreground);cursor:pointer
+}
+t3-conversation[data-compact] .t3-recorder-notice{max-width:14ch}
+/* Recording while no message box is on screen, for example in Settings. */
+#t3-conversation-stop{
+  position:fixed;right:16px;bottom:16px;z-index:140;display:inline-flex;align-items:center;gap:7px;
+  height:32px;padding:0 14px;border:1px solid var(--border);border-radius:999px;
+  font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;
+  color:var(--foreground);background:var(--popover);box-shadow:0 8px 24px -8px rgb(0 0 0/60%);-webkit-app-region:no-drag
+}
+#t3-conversation-stop::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--destructive)}
+#t3-conversation-stop[data-paused]::before{background:var(--warning)}
+@media (prefers-reduced-motion:reduce){
+  :is(t3-conversation,.t3-recordings-row) :is(.t3-recorder-time,button)::before,.t3-recorder-meter i{animation:none!important;transition:none}
+}
